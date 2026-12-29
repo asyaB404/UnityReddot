@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>两封邮件，三个红点？ · UnityRedDot</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f5f1;color:#182c32;font:16px/1.65 "Microsoft YaHei",sans-serif}
+main{max-width:1120px;margin:auto;padding:24px 22px 70px}
+header,.row,nav,.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.row{justify-content:space-between}
+header{border-bottom:1px solid #ced8d4;padding-bottom:12px}
+header b{letter-spacing:2px;font:700 15px monospace}
+header b:before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:#e23d40;margin-right:9px}
+a{color:#156961;text-underline-offset:4px}
+h1{font-size:clamp(24px,4vw,38px);letter-spacing:-1px;margin:18px 0 0}
+p{margin:6px 0 14px}
+small,.sub{color:#54686d;font-size:14px}
+button,select{font:inherit;font-size:14px;color:inherit;border:1px solid #c9d6d1;border-radius:9px;background:white;padding:8px 14px;cursor:pointer}
+button:hover:not(:disabled),button[aria-pressed=true]{background:#d3f4e8;border-color:#12846c}
+button:disabled{opacity:.45;cursor:default}
+#play{background:#116557;color:white;min-width:100px}
+.stage{display:grid;grid-template-columns:1.32fr 1fr;background:white;border-radius:20px;overflow:hidden;box-shadow:0 6px 25px #12352f09}
+.diagram{background:#122f36;color:#e6f5ef;padding:18px 22px;background-image:radial-gradient(#305057 1px,transparent 1px);background-size:18px 18px}
+.diagram small{color:#bdd4d7}
+.diagram .row{font-size:14px}
+svg{display:block;width:100%;max-height:316px;margin:4px auto}
+svg text{fill:#edf9f5;font-size:17px;text-anchor:middle}
+.wire{fill:none;stroke:#66848b;stroke-width:2}
+.node rect{fill:#20444c;stroke:#66848b;stroke-width:1.5}
+.node.active rect{stroke:#7fe9c7;fill:#15534e}
+.node .num{fill:#91f9d2;font:bold 30px monospace}
+.node .note{font-size:14px;fill:#c5e4e1}
+.ghost{opacity:.48}
+.packet{fill:#ffda8a;font:bold 18px monospace;paint-order:stroke;stroke:#122f36;stroke-width:6px}
+.inbox{background:#f9f9f4;color:#1c363d;border-radius:12px;padding:10px 16px;min-height:54px}
+.badge{background:#df343e;color:white;border-radius:20px;padding:1px 10px;min-width:30px;text-align:center;font-weight:700}
+.pop{animation:pop .45s ease-out}
+@keyframes pop{50%{transform:scale(1.24)}}
+article{padding:23px 25px;display:flex;flex-direction:column;justify-content:space-between}
+#chapter{font-weight:bold;font-size:14px;color:#167563}
+h2{font-size:23px;line-height:1.45;margin:9px 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 Consolas,monospace;padding:12px;background:#f1f4f2;border-radius:9px;margin:10px 0}
+#math{color:#0c6052;background:#e7f7ef;padding:10px 12px;border-left:3px solid #1f997e;margin:14px 0}
+#source{overflow-wrap:anywhere}
+.controls{margin:14px 0}
+#steps{display:flex;gap:5px;flex:1;min-width:190px}
+#steps button{flex:1;padding:6px 0;font:14px/1.6 monospace}
+#steps [aria-current=true]{background:#173840;color:white}
+#lab{background:white;border-radius:14px;padding:16px 20px;margin:16px 0}
+#lab nav{margin-top:8px}
+#lab button[aria-pressed=true]:before{content:"✓ "}
+#qa{margin-top:34px}
+details{border-bottom:1px solid #cdd9d4;padding:13px 6px}
+summary{cursor:pointer;font-weight:600}
+details p{margin:10px 0;color:#304b51;max-width:90ch}
+details code{color:#106553;overflow-wrap:anywhere}
+@media(max-width:800px){.stage{grid-template-columns:1fr}main{padding:12px}.diagram,article{padding:14px}#steps{order:5;flex-basis:100%}svg{max-height:255px}button,select{padding:7px 10px}}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}}
+</style>
+<main>
+<header><b>UnityRedDot / 01</b><a href="#qa">面试追问 ↓</a></header>
+<h1>两封邮件，为什么显示 3？</h1>
+<p class="sub">先看每封邮件还有几件事没处理，再看收件箱的合计。按空格播放，方向键逐步看。</p>
+<section class="stage">
+<div class="diagram">
+<div class="row"><strong>数据层 · 红点树</strong><small>虚框位置预留给尚未创建的节点</small></div>
+<svg viewBox="0 0 500 285" role="img" aria-label="邮件 101 和 102 的有效来源数向上汇总为收件箱总数">
+<path class="wire" d="M121 177 V137 H250 V97 M379 177 V137 H250"/>
+<g class="node" id="parent"><rect x="126" y="8" width="248" height="90" rx="15"/>
+<text x="250" y="34">收件箱 · Inbox</text><text id="total" class="num" x="250" y="68"></text><text class="note" x="250" y="88">自身 0 + 子节点贡献</text></g>
+<g class="node" id="first"><rect x="8" y="177" width="226" height="102" rx="15"/>
+<text x="121" y="204">邮件 101</text><text id="left" class="num" x="121" y="239"></text><text id="causes" class="note" x="121" y="264"></text></g>
+<g class="node" id="second"><rect x="266" y="177" width="226" height="102" rx="15"/>
+<text x="379" y="204">邮件 102</text><text id="right" class="num" x="379" y="239"></text><text id="other" class="note" x="379" y="264"></text></g>
+<g id="motion"></g>
+</svg>
+<div class="row inbox"><strong>✉　收件箱</strong><small id="ui"></small><span class="badge" id="badge"></span></div>
+</div>
+<article aria-live="polite">
+<div><div id="chapter"></div><h2 id="title"></h2><p id="story"></p></div>
+<div><small>对应 C# 调用 · mgr = RedDotDataMgr.Inst</small><pre id="code"></pre>
+<div id="math"></div><small id="source"></small></div>
+</article>
+</section>
+<div class="controls">
+<button id="prev">← 上一步</button><button id="play">▶ 播放</button><button id="next">下一步 →</button>
+<div id="steps"></div>
+<select id="speed" aria-label="每步停留时间"><option value="8000">8 秒 / 步</option><option value="14000">14 秒 / 步</option><option value="4000">4 秒 / 步</option></select>
+<button id="reset">重看</button>
+</div>
+<section id="lab">
+<div class="row"><strong>自己试试 · 点击切换一项状态</strong><small>直接在上方观察，点步骤编号回到讲解</small></div>
+<nav><button id="unread">101 未读</button><button id="gift">101 有附件</button><button id="more">102 未读</button><button id="repeat">再次上报 101 未读</button><button id="bind">绑定收件箱 UI</button></nav>
+</section>
+<section id="qa"><h2>面试追问 · 先自己答，再展开</h2>
+<p class="sub">上方是按独立版代码制作的教学模拟，不连接 Unity。每一步展示调用结束后的状态，移动数字表示本次贡献差值。下方行号对应独立版源码。</p>
+</section>
+</main>
+<script>
+const el = id => document.getElementById(id);
+const nodeFile = 'UINotificationNode.cs:', managerFile = 'RedDotDataMgr.cs:', viewFile = 'RegisterRedDot.cs:';
+const causes = ['Unread','Attachment','Unread'];
+const names = ['101 未读','101 附件','102 未读'];
+const bits = [1,2,4];
+const call = (index,on) => `mgr.Set("Inbox/${index===2?102:101}", ${on}, "${causes[index]}");`;
+const binding = 'badge.SetRedDot("Inbox");';
+const frames = [
+ [0,false,'先分清两件事','服务器告诉我们邮件有没有读、附件有没有领。业务代码把这些结果写进红点系统。这个时候，收件箱按钮甚至还没创建。','等待业务写入','上面是保存的数据，下面白条是玩家看到的界面。',managerFile+49],
+ [1,false,'收到邮件 101','业务把 101 标记为未读。系统找不到 Inbox/101，就沿着斜杠找到父路径，建立 Inbox 和 101 的关系。','', '101 贡献 1，收件箱从 0 变 1。UI 暂时没人接收。',managerFile+676,0,true],
+ [1,false,'同一条消息又来了一次','网络同步再次报告未读。caller 是来源的名字；同一路径已经保存了 Unread，集合里放不进第二个相同来源。','', '有效来源仍是 { Unread }。差值 0，计数不变。',nodeFile+76,0,true],
+ [1,true,'这时才打开界面','按钮现在订阅 Inbox。注册时管理器立即查询节点，告诉按钮当前应该显示。即便按钮错过了前面的消息，也能看到 1。',binding,'绑定不增加计数。数据是 1，界面第一次显示 1。',managerFile+560],
+ [3,true,'同一封邮件还有附件','附件未领和邮件未读是两件事。两个来源写在同一个路径，101 的计数变为 2。现在想一想：再来一封未读邮件，总数会是多少？','', '新贡献 2 − 上次贡献 1 = +1。角标仍亮，只更新数字。',nodeFile+211,1,true],
+ [7,true,'两封邮件，三个待办','102 也未读。101 还有未读和附件两项，102 有一项。如果产品想显示邮件封数，就应该先把同一封邮件的条件合并成一个来源。','', '101 的 2 + 102 的 1 = 3。每个路径独立去重。',nodeFile+42,2,true],
+ [6,true,'读完 101，怎么还亮着？','读邮件只取消 Unread，不能替玩家领附件。101 还贡献 1；102 的记录根本不需要改。','', '101：1 − 2 = −1。收件箱：3 − 1 = 2。',nodeFile+99,0,false],
+ [4,true,'领取 101 的附件','最后一个来源移除，101 计数变为 0。101 的红点现在可以隐藏，但 102 仍未读，收件箱还不能隐藏。','', '101 贡献从 1 变 0。收件箱从 2 变 1。',nodeFile+237,1,false],
+ [0,true,'读完 102，角标消失','收件箱从有待办变为无待办，管理器沿着绑定链表通知所有收件箱角标隐藏。按钮本身仍可用，隐藏的角标也保留绑定。','', '1 → 0 触发显隐通知。节点没有删除。',managerFile+653,2,false],
+ [1,true,'新提示让角标重新出现','101 再次被标记未读。已有节点被复用；角标虽然隐藏，但没有解绑，仍能收到显示通知。试着在下方再次上报 101 未读。','', '0 → 1 触发显示。现在你能解释为什么重复上报不会变 2 了吗？',viewFile+16,0,true]
+];
+let step=0, mask=0, created=0, bound=false, timer=null, manual=false;
+const count = value => bits.filter(bit=>value&bit).length;
+const buttons = frames.map((frame,index)=>{
+ const button=document.createElement('button');
+ button.textContent=index+1;button.title=frame[2];button.onclick=()=>jump(index);
+ el('steps').append(button);return button;
+});
+function node(id,exists,amount){
+ el(id).classList.toggle('ghost',!exists);
+ el(id).classList.toggle('active',amount>0);
+ el(id).querySelector('rect').setAttribute('stroke-dasharray',exists?'none':'5 5');
+}
+function draw(before,frame){
+ const total=count(mask), left=count(mask&3), right=count(mask&4), diff=total-count(before);
+ node('parent',created!==0,total);node('first',!!(created&3),left);node('second',!!(created&4),right);
+ el('left').textContent=created&3?left:'—';el('right').textContent=created&4?right:'—';
+ el('total').textContent=created?total:'—';
+ el('causes').textContent=[mask&1?'未读':'',mask&2?'附件未领':''].filter(Boolean).join(' + ')||(created&3?'已处理':'尚未创建');
+ el('other').textContent=right?'未读':created&4?'已处理':'尚未创建';
+ el('motion').replaceChildren();
+ if(diff && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+   const start=(before^mask)&4?379:121;
+   el('motion').innerHTML=`<text class="packet" opacity="0">${diff>0?'+':''}${diff}<animateMotion begin="indefinite" dur="1.45s" path="M${start} 169 V137 H250 V108"/><animate attributeName="opacity" begin="indefinite" dur="1.45s" values="0;1;1;0" keyTimes="0;.12;.85;1"/></text>`;
+   el('motion').querySelectorAll('animateMotion,animate').forEach(item=>item.beginElement());
+ }
+ el('ui').textContent=!bound?'角标未绑定':!total?'已绑定 · 角标隐藏':'已绑定 · 角标显示';
+ el('badge').hidden=!bound||!total;el('badge').textContent=total;
+ el('badge').classList.remove('pop');void el('badge').offsetWidth;
+ if(diff||frame[4]===binding)el('badge').classList.add('pop');
+ el('chapter').textContent=manual?'自由实验':`步骤 ${step+1} / ${frames.length}`;
+ el('title').textContent=frame[2];el('story').textContent=frame[3]===undefined?'':frame[3];
+ el('code').textContent=frame[4]||call(frame[7],frame[8]);
+ el('math').textContent=frame[5];el('source').textContent='源码 · '+frame[6];
+ buttons.forEach((button,index)=>button.setAttribute('aria-current',!manual&&index===step));
+ ['unread','gift','more'].forEach((id,index)=>el(id).setAttribute('aria-pressed',!!(mask&bits[index])));
+ el('bind').setAttribute('aria-pressed',bound);el('bind').textContent=bound?'解绑收件箱 UI':'绑定收件箱 UI';
+ el('prev').disabled=!manual&&!step;el('next').disabled=!manual&&step===frames.length-1;
+}
+function stop(){clearTimeout(timer);timer=null;el('play').textContent='▶ 播放'}
+function jump(index){
+ stop();manual=false;step=Math.max(0,Math.min(frames.length-1,index));
+ const frame=frames[step];mask=frame[0];bound=frame[1];
+ created=frames.slice(0,step+1).reduce((seen,item)=>seen|item[0],0);
+ draw(step?frames[step-1][0]:0,frame);
+}
+function schedule(){
+ if(step===frames.length-1)return stop();
+ el('play').textContent='Ⅱ 暂停';
+ timer=setTimeout(()=>{jump(step+1);schedule()},Number(el('speed').value));
+}
+el('play').onclick=()=>{if(timer!==null)return stop();if(manual||step===frames.length-1)jump(0);else if(!step)jump(1);schedule()};
+el('speed').onchange=()=>{if(timer!==null){stop();schedule()}};
+el('prev').onclick=()=>jump(manual?step:step-1);
+el('next').onclick=()=>jump(step+1);
+el('reset').onclick=()=>jump(0);
+document.addEventListener('keydown',event=>{
+ if(event.target.closest('select,summary,input')||event.altKey||event.ctrlKey)return;
+ if(event.key==='ArrowRight')el('next').click();
+ if(event.key==='ArrowLeft')el('prev').click();
+ if(event.code==='Space'&&!event.target.closest('button')){event.preventDefault();el('play').click()}
+});
+function experiment(index,force=false){
+ stop();manual=true;
+ const before=mask, isBind=index===3;
+ if(isBind)bound=!bound;
+ else mask=force?mask|bits[index]:mask^bits[index];
+ created|=mask;
+ const on=!!(mask&bits[index]), unchanged=before===mask;
+ const title=isBind?(bound?'重新读取当前状态':'解绑保留数据'):unchanged?'重复上报，数量不变':names[index]+(on?'已开启':'已关闭');
+ const reason=isBind?'只有显示对象发生变化，业务记录不受影响。':unchanged?'同一路径的 Unread 已经存在。':'变化沿当前邮件的父链传递，另一封邮件的状态不变。';
+ draw(before,[mask,bound,title,reason,isBind?(bound?binding:'badge.SetRedDot("");'):call(index,on),
+ `收件箱：${count(before)} → ${count(mask)}。当前有效来源：${names.filter((name,pos)=>mask&bits[pos]).join('、')||'无'}。`,
+ isBind?viewFile+21:nodeFile+(on?76:99)]);
+}
+['unread','gift','more','bind'].forEach((id,index)=>el(id).onclick=()=>experiment(index));
+el('repeat').onclick=()=>experiment(0,true);
+const questions=[
+ ['怎么用半分钟说清整个系统？','业务代码决定哪件事还没处理，管理器按路径保存状态，界面只负责显示。第一次写入 Inbox/101 会自动创建父节点 Inbox。101 只把本次变化量传给父节点，父节点显隐改变时再通知绑定的角标。','可以按“谁写、存在哪、如何汇总、谁来显示”回答。邮件是否已读由业务决定，红点系统不会读服务器数据。',managerFile+49,1],
+ ['为什么每封邮件不用一个 bool？','只有未读条件时，一个布尔值就够了。现在读邮件和领附件会分别发生，如果两边直接写同一个开关，后写的 false 可能把另一项也关掉。','caller 就是来源名。节点用哈希集合记录仍然有效的来源。关闭时必须用开启时的同一个名字；两个业务都省略它，会共用默认来源。',nodeFile+76,6],
+ ['产品要的是有提示的邮件封数，怎么改？','先和产品确认单位。当前示例算待办项，所以 101 贡献 2。如果想每封最多算 1，业务每次同步两项最新状态后，统一写 mgr.Set(path, unread || hasAttachment, "Mail")。','不要一边继续写两个原来源，一边再加 Mail。迁移时还要清理旧来源。若只想显示未读数，条件只用 unread。',nodeFile+42,5],
+ ['为什么树和字典都要用？','字典回答“101 在哪里”，树回答“101 变化后该更新谁”。管理器按完整路径的哈希值找节点；节点有父节点、第一个孩子、前后兄弟引用。','字典存的是节点引用，不会复制一棵树。首次建立路径时递归找父路径，后续命中直接取现成节点；关闭不存在的路径不会为了关闭而建节点。',managerFile+388,1],
+ ['为什么一定要保存上次贡献？','父节点里已经包含旧贡献。101 从 2 变成 1，父节点原有 3，再加新值 1 就会误算成 4。正确做法是 3 + (1 − 2) = 2。','m_lastSetCount 保存上次给父节点的值。新贡献是节点可见时的总数，否则是 0。差值为零就不改父计数，但当前代码仍会沿父链调用。',nodeFile+211,6],
+ ['一万封邮件时改一封，要遍历一万次吗？','已有路径的普通单点写入不扫描兄弟节点。设 h 为父链高度，传播计数是 O(h)。若树再加一层 Main，变化就再向上传一次。','不能说整个 Set 恒为 O(1)。还要算字符串哈希、来源集合、显示序列号沿父链更新、显隐变化时的绑定回调。首次建路径有额外分配，批量清空则要访问子树。',nodeFile+227,7],
+ ['为什么不用普通事件直接刷新按钮？','事件告诉已经在监听的对象“刚才发生了什么”。保存的节点还能回答“现在有没有提示”。界面晚打开时，注册动作会读取现有状态，缺少节点则先隐藏。','业务层可以用事件触发重算，但要在应用数据后写入状态。如果只有打开邮件面板才写，主界面首次登录就可能不亮。',managerFile+560,3],
+ ['两个入口都显示收件箱，怎么通知？','同一路径可以对应多个显示对象。管理器按路径哈希找到响应链表，逐个通知；同一个对象还可以按实例 ID 查询，方便避免重复绑定。','两个角标都显示 3，数据仍然只有 3。绑定是读操作。列表项复用时调用 SetRedDot(新路径)，需要先移除旧绑定；传空字符串则解绑并隐藏。',managerFile+127,3],
+ ['为什么隐藏时不在 OnDisable 解绑？','角标变成 0 时，系统自己会调用 SetActive(false)。如果这时注销，下一次到达的显示通知就再也找不到它。','这里 OnDestroy 才解除绑定。挂组件的是角标对象，不应把整个可点击入口隐藏。初始未激活且从未触发 OnEnable 的对象，需要由外部显式调用 SetRedDot。',viewFile+16,8],
+ ['从 3 变 2 没有显隐通知，数字怎么更新？','节点比较上次和本次的可见性，只有真假切换才通知显隐。数字是另一条路径：启用的组件在 Update 中查询数量，变化时才写文本。','所以不能说完全没有轮询。大量角标时可以评估改成数量变化通知，或同帧合并刷新。要保留首次绑定同步，否则晚打开的 UI 仍可能显示旧值。',viewFile+62,6],
+ ['Set(false)、Clear、Erase、强制隐藏有什么区别？','Set(path,false,caller) 只移除这个来源。Clear(path,false) 清自身来源，子节点贡献仍可保留；传 true 才清子树。Erase 保存当前已看过的显示序列号，保留节点数据。','可见要求总数大于 0、显示序列号新于已消除序列号、没有强制隐藏。SetAlwaysHide 控制本节点的隐藏标志。不要把 GetNotificationCount 大于 0 当成 IsVisible。',nodeFile+43],
+ ['Erase 后再写同一个来源，一定会重新亮吗？','不一定。试着推演 Set(true,"Unread") → Erase → 同来源 Set(true)。第三次先更新显示序列号，再发现来源重复而提前返回，没有继续传播和通知。','因此查询可能已可见，但绑定的角标仍隐藏、父计数仍旧。要先定义重复上报算不算新提示，再决定调整去重顺序还是补发变化。这里是源码推演，动画没有模拟此分支。',nodeFile+78],
+ ['哈希冲突和内存增长怎么处理？','当前字典只保留整数哈希，两个路径若恰好同值会被当成同一节点。来源也存在同类风险。对象实例 ID 和路径哈希还共用一张字典。','改进方案是用完整字符串作键并比较原值，实例和路径分开索引。节点归零不会自动删除，别用时间戳造无限路径。若要回收，需检查孩子、来源和绑定是否都为空。',managerFile+16],
+ ['能保证零 GC 吗？怎么验证？','不能保证。GC 指垃圾回收，这里更应关注每次操作是否分配托管内存。新节点、拆路径产生的子串、首次建立来源集合和数量转字符串都可能分配。','把首次创建、预热后重复写入、批量切换显隐分开测。对比挂文本与不挂文本，记录 GC Alloc 和耗时。编辑器有额外诊断记录，最终用目标设备的开发构建验证。',managerFile+676],
+ ['线上反馈红点不消失，按什么顺序查？','先在 Tools → Red Dot → Visualizer 找准确路径。先看自身来源是否还有附件，再看子节点贡献，然后对照可见性、显示序列号与绑定对象。','若来源还在，核对关闭时的路径和 caller。若节点不可见但画面仍亮，查对象是否绑定到旧路径。若数量对但数字错，检查 Count Text 引用和组件是否启用。',managerFile+285,6],
+ ['怎样证明改完没有破坏原有行为？','先验证同源 true 两次仍是 1；加第二来源变 2；删除第一来源仍亮，再删第二来源才灭。父级数量应始终等于自身来源数加所有子节点的有效贡献。','再验证先写后绑、一个路径绑两个角标、复用后旧路径不能控制新对象、隐藏后重新点亮，以及 Erase 后重复上报。页面只演示部分场景，不替代 Unity 测试。',viewFile+29,9]
+];
+questions.forEach(([title,answer,follow,source,index],position)=>{
+ const details=document.createElement('details');
+ const summary=document.createElement('summary');
+ summary.textContent=`${position+1}. ${title}`;
+ details.append(summary);
+ for(const text of [answer,follow]){
+   const paragraph=document.createElement('p');paragraph.textContent=text;details.append(paragraph);
+ }
+ const footer=document.createElement('div');footer.className='row';
+ const link=document.createElement('small');link.textContent='源码 · '+source;footer.append(link);
+ if(index!==undefined){
+   const replay=document.createElement('button');replay.textContent=`回看第 ${index+1} 步 ↑`;
+   replay.onclick=()=>{jump(index);document.querySelector('.stage').scrollIntoView()};footer.append(replay);
+ }
+ details.append(footer);el('qa').append(details);
+});
+jump(0);
+</script>
+</html>
